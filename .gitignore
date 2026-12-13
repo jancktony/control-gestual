@@ -9,3 +9,4 @@
 .build/
 xcuserdata/
 local.properties
+!descargas/Brisa.apk

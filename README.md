@@ -4,6 +4,8 @@ Versión experimental para desplazarse con la palma delante de la cámara fronta
 
 ## Android 8 o posterior
 
+[Descargar APK de prueba](https://github.com/jancktony/control-gestual/raw/refs/heads/main/descargas/Brisa.apk) · [Verificar SHA-256](descargas/SHA256SUMS)
+
 1. Instala el APK de prueba y abre **Practicar sin controlar otras apps**. Concede cámara y avisos. Usa buena luz, muestra la palma y espera la confirmación.
 2. Mueve la mano en vertical u horizontal. Retírala antes de repetir. Hay una pausa de 900 ms entre acciones. Ajusta el recorrido mínimo si se activa sin querer.
 3. Para controlar otras apps, elige solo las necesarias y activa **Brisa · Deslizar** en Accesibilidad. Android puede restringir el acceso a servicios instalados fuera de la tienda. Comprueba que confías en la compilación antes de conceder permisos.
