@@ -16,7 +16,7 @@ otool -L "$app/Brisa"
 (cd "$dest" && zip -qr Brisa.ipa Payload)
 cp "$dest/Brisa.ipa" .
 unzip -tq Brisa.ipa
-xcrun lipo -verify_arch arm64 "$app/Brisa"
+xcrun lipo "$app/Brisa" -verify_arch arm64
 test -x "$app/Brisa"
 test -s "$app/AppIcon60x60@3x.png"
 test -n "$(plutil -extract NSCameraUsageDescription raw "$app/Info.plist")"

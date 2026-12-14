@@ -34,7 +34,7 @@ java -ea -cp /tmp/brisa-tests co.brisa.manos.Check
 
 ## iPhone · Brisa 0.2
 
-[Descargar Brisa.ipa para LiveContainer](https://github.com/jancktony/control-gestual/releases/download/brisa-ios-v0.2.0/Brisa.ipa) · [Versión y suma SHA-256](https://github.com/jancktony/control-gestual/releases/tag/brisa-ios-v0.2.0)
+[Descargar Brisa.ipa para LiveContainer](https://github.com/jancktony/control-gestual/releases/download/brisa-ios-v0.2.1/Brisa.ipa) · [Versión y suma SHA-256](https://github.com/jancktony/control-gestual/releases/tag/brisa-ios-v0.2.1)
 
 1. Descarga el IPA desde Safari y guárdalo en Archivos. En LiveContainer elige Apps → + y selecciona el archivo. Es una compilación arm64 sin firma de distribución para iOS 16 o posterior. Abrir el archivo en Safari por sí solo no instala la aplicación.
 2. Abre Brisa en vertical. Cierra la guía con **Listo**, pulsa **Activar gestos** y permite la cámara frontal. Si el permiso interrumpe la sesión, vuelve a pulsar **Activar gestos**. En LiveContainer el permiso puede aparecer a nombre del contenedor y compartirse con otras apps alojadas. Usa solo apps de confianza.

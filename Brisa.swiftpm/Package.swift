@@ -9,7 +9,7 @@ let package = Package(
         .iOSApplication(
             name: "Brisa", targets: ["AppModule"],
             bundleIdentifier: "co.brisa.lector",
-            displayVersion: "0.2", bundleVersion: "2",
+            displayVersion: "0.2.1", bundleVersion: "3",
             appIcon: .placeholder(icon: .star),
             accentColor: .presetColor(.green),
             supportedDeviceFamilies: [.phone],
