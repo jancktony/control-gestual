@@ -1,0 +1,22 @@
+name: Compilar Brisa para iPhone
+on:
+  push:
+    branches: [brisa-ios]
+    paths: ['Brisa.swiftpm/**', 'ios/**', '.github/workflows/brisa-ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Brisa-iPhone
+          path: Brisa.ipa
+          if-no-files-found: error
