@@ -2,6 +2,7 @@ name: Compilar Brisa para iPhone
 on:
   push:
     branches: [brisa-ios]
+    tags: ["brisa-ios-v*"]
     paths: ['Brisa.swiftpm/**', 'ios/**', '.github/workflows/brisa-ios.yml']
   workflow_dispatch:
 permissions:
@@ -11,12 +12,30 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - run: bash ios/build.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Brisa-iPhone
           path: Brisa.ipa
           if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/brisa-ios-v')
+    needs: iphone
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: Brisa-iPhone
+      - name: Publicar IPA de prueba
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shasum -a 256 Brisa.ipa > Brisa.ipa.sha256
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "Brisa para iPhone · ${GITHUB_REF_NAME#brisa-ios-v}" \
+            --notes "IPA sin firma de distribución. Para probar en LiveContainer, descarga Brisa.ipa e impórtalo desde Apps. Activa la cámara en vertical y muestra una sola mano. Solo controla la lectura y el navegador de Brisa. Pruebas físicas pendientes." Brisa.ipa Brisa.ipa.sha256

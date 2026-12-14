@@ -32,11 +32,23 @@ javac -d /tmp/brisa-tests src/Anchors.java src/Motion.java src/Eco.java tests/Ch
 java -ea -cp /tmp/brisa-tests co.brisa.manos.Check
 ```
 
-## iPhone · proyecto preliminar
+## iPhone · Brisa 0.2
 
-Abre Brisa.swiftpm en Xcode para macOS con soporte para proyectos de Swift Playgrounds. Configura la firma y un identificador disponible para tu equipo. Se requiere iOS 16 o posterior y una cámara frontal. Este proyecto todavía no se ha compilado en Xcode.
+[Descargar Brisa.ipa para LiveContainer](https://github.com/jancktony/control-gestual/releases/download/brisa-ios-v0.2.0/Brisa.ipa) · [Versión y suma SHA-256](https://github.com/jancktony/control-gestual/releases/tag/brisa-ios-v0.2.0)
 
-El navegador usa Vision para reconocer la mano. Arriba y abajo desplazan la página. Derecha e izquierda recorren el historial. La captura se detiene al dejar la app. Las páginas HTTPS usan la conexión del navegador. Los gestos se limitan al propio navegador de Brisa.
+1. Descarga el IPA desde Safari y guárdalo en Archivos. En LiveContainer elige Apps → + y selecciona el archivo. Es una compilación arm64 sin firma de distribución para iOS 16 o posterior. Abrir el archivo en Safari por sí solo no instala la aplicación.
+2. Abre Brisa en vertical. Cierra la guía con **Listo**, pulsa **Activar gestos** y permite la cámara frontal. Si el permiso interrumpe la sesión, vuelve a pulsar **Activar gestos**. En LiveContainer el permiso puede aparecer a nombre del contenedor y compartirse con otras apps alojadas. Usa solo apps de confianza.
+3. Muestra una palma abierta con buena luz y espera la manito. Sube la mano para avanzar y bájala para volver. Desplázala a la izquierda para pasar al destino siguiente o a la derecha para regresar. Retira la mano antes de repetir. También puedes deslizar con el dedo.
+4. Pulsa **Web**, escribe una dirección HTTPS y activa los gestos. Los movimientos verticales desplazan la página principal y los horizontales recorren el historial. Puede haber páginas con desplazamiento interno que no respondan. Al volver a Lectura se cierra la página abierta.
+5. Ajustes permite cambiar el recorrido mínimo, ocultar el indicador y configurar la pausa de dos minutos sin gestos. La app se detiene al ir a segundo plano. **Detener** apaga la cámara.
+
+Las doce páginas ilustradas de Rutas de Colombia funcionan sin conexión. Vision procesa la mano en el dispositivo. Brisa no guarda ni sube imágenes de la cámara. El navegador sí usa internet. El reconocimiento se limita al interior de Brisa y no controla otras aplicaciones de iOS.
+
+El modo eco reduce el análisis en espera a dos imágenes por segundo y solicita 12 fps de captura si la cámara lo admite. El ahorro real, el permiso de cámara dentro de LiveContainer y el reconocimiento en iPhone físico están pendientes de prueba.
+
+### Compilar en macOS
+
+Con Xcode y su SDK para iPhone instalados, ejecuta `bash ios/build.sh` desde la raíz. El script ejecuta pruebas de movimiento y navegación, compila Swift para arm64 y verifica el paquete. También puedes abrir Brisa.swiftpm en Xcode para configurar tu propia firma. El flujo de GitHub Actions admite compilación manual y publica una versión preliminar para etiquetas que comienzan por brisa-ios-v.
 
 ## Componentes de terceros
 
