@@ -9,7 +9,7 @@ let package = Package(
         .iOSApplication(
             name: "Brisa", targets: ["AppModule"],
             bundleIdentifier: "co.brisa.lector",
-            displayVersion: "0.1", bundleVersion: "1",
+            displayVersion: "0.2", bundleVersion: "2",
             appIcon: .placeholder(icon: .star),
             accentColor: .presetColor(.green),
             supportedDeviceFamilies: [.phone],
@@ -17,5 +17,5 @@ let package = Package(
             capabilities: [.camera(purposeString: "Brisa detecta tu mano para desplazar páginas. Procesa el vídeo en el dispositivo sin guardarlo.")]
         )
     ],
-    targets: [.executableTarget(name:"AppModule",path:".")]
+    targets: [.executableTarget(name:"AppModule",path:".",resources:[.copy("Scenes")])]
 )

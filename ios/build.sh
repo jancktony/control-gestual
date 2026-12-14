@@ -4,8 +4,11 @@ cd "$(dirname "$0")/.."
 dest=$(mktemp -d)
 app="$dest/Payload/Brisa.app"
 mkdir -p "$app"
+xcrun swiftc Brisa.swiftpm/Motion.swift Brisa.swiftpm/Stories.swift ios/Test.swift -o "$dest/test"
+"$dest/test"
 sdk=$(xcrun --sdk iphoneos --show-sdk-path)
-xcrun --sdk iphoneos swiftc -parse-as-library -swift-version 5 -O -sdk "$sdk" -target arm64-apple-ios16.0 -module-name Brisa Brisa.swiftpm/*.swift -o "$app/Brisa"
+xcrun --sdk iphoneos swiftc -parse-as-library -swift-version 5 -O -sdk "$sdk" -target arm64-apple-ios16.0 -module-name Brisa Brisa.swiftpm/{Brisa,Motion,Stories}.swift -o "$app/Brisa"
+cp -R Brisa.swiftpm/Scenes "$app/"
 cp ios/Info.plist "$app/"
 if test -d ios/assets; then cp -R ios/assets/. "$app/"; fi
 plutil -lint "$app/Info.plist"
